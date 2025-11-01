@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HFitness Coaching — Strength, Fat Loss, Confidence</title>
+  <meta name="description" content="HFitness Coaching — Online strength training, weight loss and general fitness programs for beginners and athletes."/>
+  <link rel="icon" href="data:,">
+  <style>
+    /* ====== Reset / base ====== */
+    :root{
+      --bg:#0b0d0f;
+      --card:#0f1113;
+      --muted:#A8B0B8;
+      --accent:#00d4ff; /* neon blue accent */
+      --accent-2:#ff3b30; /* red accent alternative */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,212,255,0.05), transparent),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(255,59,48,0.03), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:0 20px;}
+
+    /* ====== Header ====== */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:28px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:700;
+    }
+    .logo{
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#061017;font-size:20px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.02) inset;
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent);}
+
+    /* ====== Hero ====== */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px;
+    }
+    .hero-left h1{
+      margin:0 0 12px 0;font-size:38px;
+      letter-spacing:-0.6px;
+    }
+    .sub{color:var(--muted);margin-bottom:20px;max-width:60ch}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#20e7ff 60%);
+      color:#041019;padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+      box-shadow: 0 8px 24px rgba(0,212,255,0.08);
+    }
+    .btn.secondary{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:700;
+    }
+
+    /* hero card */
+    .hero-right{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);padding:22px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+    }
+    .stats{display:flex;gap:18px;justify-content:space-between;margin-top:10px}
+    .stat{flex:1;background:var(--glass);padding:12px;border-radius:10px;text-align:center}
+    .stat .n{font-weight:800;font-size:18px}
+    .stat .t{color:var(--muted);font-size:13px;margin-top:4px}
+
+    /* sections */
+    section{margin:28px 0;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:12px}
+    .grid{display:grid;gap:18px}
+    .programs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .program{background:linear-gradient(180deg,#0f1316,rgba(255,255,255,0.02));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .program h4{margin:0 0 10px 0}
+    .price{font-weight:800;font-size:20px;margin-top:10px}
+
+    /* testimonial */
+    .testi{display:flex;gap:16px;align-items:center}
+    .avatar{width:78px;height:78px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#061017;font-size:20px}
+    .quote{color:var(--muted)}
+
+    /* contact form */
+    form{display:grid;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input,textarea,select{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit;
+      outline:none;font-size:14px;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .row{display:flex;gap:12px}
+    .row > *{flex:1}
+
+    footer{margin-top:20px;color:var(--muted);text-align:center;font-size:14px;padding-bottom:40px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;align-items:start}
+      .programs{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+      nav a{display:none}
+      .programs{grid-template-columns:1fr}
+      .wrap{padding:0 14px}
+      .hero-left h1{font-size:28px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700}
+    .center{display:flex;align-items:center;justify-content:center}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(6,8,10,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:2200}
+    .modal{background:linear-gradient(180deg,#071016, #0e1215);padding:20px;border-radius:12px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(2,6,23,0.8)}
+    .close{float:right;background:transparent;border:0;color:var(--muted);font-size:18px}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-label="HFitness Coaching">
+        <div class="logo">H</div>
+        <div>
+          <div style="font-size:14px">HFitness Coaching</div>
+          <div class="small">Strength • Fat Loss • Confidence</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main Navigation">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-left">
+          <h1 id="hero-heading">Build strength. Lose fat. Feel unstoppable.</h1>
+          <p class="sub">HFitness Coaching brings simple, science-backed strength and weight-loss coaching to beginners, hybrid athletes, and online clients. No fads. Just progress.</p>
+          <div class="cta-row">
+            <button class="btn" id="bookBtn">Book a Free Consult</button>
+            <a href="#programs" class="btn secondary">See Programs</a>
+          </div>
+          <div style="margin-top:18px" class="small muted">Online coaching, personalized plans, and ongoing support — start where you are.</div>
+        </div>
+
+        <aside class="hero-right" aria-label="Quick stats">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="pill">Online</div>
+              <div style="font-size:14px;margin-top:8px">Personalized coaching packages</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small muted">Contact</div>
+              <div style="font-weight:800">hello@hfitness.example</div>
+            </div>
+          </div>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat">
+              <div class="n">3</div>
+              <div class="t">Core Programs</div>
+            </div>
+            <div class="stat">
+              <div class="n">8–12</div>
+              <div class="t">Week Plans</div>
+            </div>
+            <div class="stat">
+              <div class="n">100%</div>
+              <div class="t">Beginner-friendly</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" aria-labelledby="about-head">
+        <h2 id="about-head">About HFitness Coaching</h2>
+        <div class="grid" style="gap:14px">
+          <div style="display:flex;gap:16px;align-items:center">
+            <div style="flex:1">
+              <p>I’m <strong>Hugo</strong> — founder of HFitness Coaching. I help people move from confusion to confidence with straightforward strength programs and realistic nutrition guidance. Whether you’re new to training or a competing athlete, I craft plans that fit your life.</p>
+              <ul class="muted" style="margin-top:8px">
+                <li>Evidence-based strength training</li>
+                <li>Progressive, sustainable fat loss</li>
+                <li>Coaching for busy schedules and home/gym setups</li>
+              </ul>
+            </div>
+            <div style="width:220px">
+              <!-- placeholder image box -->
+              <div style="height:140px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#061017">Your Photo</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="programs" aria-labelledby="prog-head">
+        <h2 id="prog-head">Programs & Services</h2>
+        <div class="programs" role="list">
+          <div class="program" role="listitem">
+            <h4>Starter Strength</h4>
+            <div class="small muted">8-week beginner strength program</div>
+            <p class="small" style="margin-top:8px">Technique-first training, 3 sessions/week, mobility and coaching cues to build a strong foundation.</p>
+            <div class="price">$89 / month</div>
+          </div>
+
+          <div class="program" role="listitem">
+            <h4>Fat Loss Focus</h4>
+            <div class="small muted">12-week progressive fat-loss plan</div>
+            <p class="small" style="margin-top:8px">Calorie-aware nutrition guidance plus resistance training to preserve muscle while losing weight.</p>
+            <div class="price">$119 / month</div>
+          </div>
+
+          <div class="program" role="listitem">
+            <h4>Hybrid Athlete</h4>
+            <div class="small muted">Custom plans for strength & endurance</div>
+            <p class="small" style="margin-top:8px">For athletes balancing conditioning and strength—periodized training and recovery protocols.</p>
+            <div class="price">$149 / month</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="small muted">All plans include weekly check-ins, program adjustments, and access to a private message channel.</div>
+      </section>
+
+      <section id="testimonials" aria-labelledby="test-head">
+        <h2 id="test-head">Testimonials</h2>
+        <div class="testi" style="margin-top:12px">
+          <div class="avatar">H</div>
+          <div>
+            <div style="font-weight:800">My transformation</div>
+            <div class="quote" style="margin-top:8px">"I used the same coaching principles I now use with clients — focused training, consistent progression, and flexible nutrition. I gained strength, dropped body fat, and built habits that stuck."</div>
+            <div class="small muted" style="margin-top:8px">— Hugo, founder</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px" class="small muted">Want to show client results? Replace or add client testimonials here to build trust.</div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-head">
+        <h2 id="contact-head">Contact & Book</h2>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:16px">
+          <div>
+            <form id="contactForm" novalidate>
+              <label for="name">Full name</label>
+              <input id="name" name="name" required placeholder="Your name">
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+              <label for="service">Interested in</label>
+              <select id="service" name="service" required>
+                <option value="">Select a program</option>
+                <option>Starter Strength</option>
+                <option>Fat Loss Focus</option>
+                <option>Hybrid Athlete</option>
+                <option>General inquiry</option>
+              </select>
+
+              <label for="message">Tell me a bit about your goals</label>
+              <textarea id="message" name="message" placeholder="Short summary (current routine, goals, timeline)"></textarea>
+
+              <div style="display:flex;gap:10px;margin-top:6px;align-items:center">
+                <button type="submit" class="btn">Send Inquiry</button>
+                <button type="button" class="btn secondary" id="bookBtn2">Book Free Consult</button>
+                <div class="small muted" style="margin-left:auto">Or email: <strong style="color:var(--accent)">hello@hfitness.example</strong></div>
+              </div>
+
+              <div id="formMsg" class="small muted" style="margin-top:8px;display:none"></div>
+            </form>
+          </div>
+
+          <aside style="padding:14px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)">
+            <h4 style="margin-top:0">How booking works</h4>
+            <p class="small muted">Book a free 20-minute consult to discuss goals, schedule, and the best plan for you. After the consult we’ll outline a custom plan and next steps.</p>
+            <ul class="small muted" style="margin:8px 0 0 16px">
+              <li>Free consult (20 min)</li>
+              <li>Plan & pricing explained</li>
+              <li>Start date & onboarding</li>
+            </ul>
+            <div style="margin-top:12px">
+              <div class="small muted">Timezone: America/Chicago</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> HFitness Coaching — Built for progress • <span class="muted">Made with clarity</span>
+    </footer>
+  </div>
+
+  <!-- Booking modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHead">
+      <button class="close" aria-label="Close" id="closeModal">&times;</button>
+      <h3 id="modalHead">Book a Free Consult</h3>
+      <p class="small muted">Pick a preferred date/time and enter your contact — we'll follow up to confirm.</p>
+      <form id="bookForm" style="margin-top:10px">
+        <label>Name</label>
+        <input id="bname" required placeholder="Your name">
+        <label>Email</label>
+        <input id="bemail" type="email" required placeholder="you@example.com">
+        <label>Preferred date & time</label>
+        <input id="bdatetime" placeholder="e.g., Nov 10, morning">
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button class="btn" type="submit">Request Booking</button>
+          <button type="button" class="btn secondary" id="cancelModal">Cancel</button>
+        </div>
+        <div id="bookMsg" class="small muted" style="margin-top:10px;display:none"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // modal logic
+    const modal = document.getElementById('modal');
+    const bookBtn = document.getElementById('bookBtn');
+    const bookBtn2 = document.getElementById('bookBtn2');
+    const closeModal = document.getElementById('closeModal');
+    const cancelModal = document.getElementById('cancelModal');
+
+    function openModal(){ modal.style.display='flex'; document.querySelector('#bname').focus(); }
+    function closeModalFn(){ modal.style.display='none'; clearBookMsg(); }
+
+    bookBtn.addEventListener('click', openModal);
+    bookBtn2.addEventListener('click', openModal);
+    closeModal.addEventListener('click', closeModalFn);
+    cancelModal.addEventListener('click', closeModalFn);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModalFn(); });
+
+    // contact form: local fallback -> mailto. For production replace action with Formspree or similar.
+    const contactForm = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      formMsg.style.display='none';
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !service){
+        formMsg.style.display='block';
+        formMsg.textContent = 'Please fill in your name, email, and select a program.';
+        return;
+      }
+
+      // Build email body for mailto fallback
+      const subject = encodeURIComponent('HFitness Inquiry: ' + service + ' — ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\nProgram: ' + service + '\\n\\nMessage:\\n' + message);
+      // For production: replace mailto link with your Formspree endpoint, e.g.:
+      // const formEndpoint = 'https://formspree.io/f/your-id';
+      // Then perform fetch POST to that endpoint with form data.
+
+      // open mailto (user will send email via their client)
+      window.location.href = 'mailto:hello@hfitness.example?subject=' + subject + '&body=' + body;
+
+      formMsg.style.display='block';
+      formMsg.textContent = 'Opening your email to send the inquiry. If nothing opens, email hello@hfitness.example directly.';
+    });
+
+    // booking form
+    const bookForm = document.getElementById('bookForm');
+    const bookMsg = document.getElementById('bookMsg');
+
+    function clearBookMsg(){ bookMsg.style.display='none'; bookMsg.textContent=''; }
+
+    bookForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      clearBookMsg();
+      const n = document.getElementById('bname').value.trim();
+      const em = document.getElementById('bemail').value.trim();
+      const dt = document.getElementById('bdatetime').value.trim();
+
+      if(!n || !em){
+        bookMsg.style.display='block'; bookMsg.textContent = 'Name and email are required to request a consult.';
+        return;
+      }
+
+      // In a real site: POST to an appointment system or email handler.
+      // Here: open mailto to request booking
+      const subj = encodeURIComponent('Booking Request — Free Consult — ' + n);
+      const body = encodeURIComponent('Name: ' + n + '\\nEmail: ' + em + '\\nPreferred: ' + dt + '\\n\\nPlease reply with confirmation.');
+      window.location.href = 'mailto:hello@hfitness.example?subject=' + subj + '&body=' + body;
+
+      bookMsg.style.display='block';
+      bookMsg.textContent = 'A booking request email should open. If not, email hello@hfitness.example to request a time.';
+      setTimeout(closeModalFn, 1200);
+    });
+
+    // small accessibility: focus trap not implemented; keep simple.
+  </script>
+</body>
+</html>
